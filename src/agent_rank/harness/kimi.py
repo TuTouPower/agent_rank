@@ -52,7 +52,12 @@ def find_latest_kimi_wire(workdir: Path | str) -> dict | None:
     if not sessions_dir.exists():
         return None
 
-    cands = list(sessions_dir.glob("**/agents/main/wire.jsonl"))
+    cands = []
+    if workdir:
+        wname = Path(workdir).name
+        cands = list(sessions_dir.glob(f"wd_{wname}_*/agents/main/wire.jsonl"))
+    if not cands:
+        cands = list(sessions_dir.glob("**/agents/main/wire.jsonl"))
     if not cands:
         return None
     latest_wire = max(cands, key=lambda p: p.stat().st_mtime)

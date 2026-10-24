@@ -164,3 +164,17 @@ cells:
     harness: "kimi-code"
     effort: "high"
     queue: "kimi"
+
+  - model: "k3.1-pro"
+    alias: "kimi-code/k3.1-pro"
+    source: "kimi-code"
+    harness: "kimi-code"
+    effort: "max"
+    queue: "kimi"
+
+  - model: "k3.1-pro-highspeed"
+    alias: "kimi-code/k3.1-pro-highspeed"
+    source: "kimi-code"
+    harness: "kimi-code"
+    effort: "max"
+    queue: "kimi"

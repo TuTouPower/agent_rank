@@ -45,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--efforts", help="以逗号分隔的 effort 过滤白名单")
     ap.add_argument("--reps", type=int, help="每格执行次数（默认从配置读取）")
     ap.add_argument("--timeout", type=int, help="单次调用超时（秒，默认从配置读取）")
+    ap.add_argument("--per-queue", type=int, help="单队列最大并发数（覆盖配置）")
     ap.add_argument("--scenario", choices=list(VALID_SCENARIOS), help="评测档位：sentence / 10k / 200k（默认 200k）")
     args = ap.parse_args(argv)
 
@@ -120,10 +121,11 @@ def main(argv: list[str] | None = None) -> int:
         append_result_record(out_path, rec)
         return rec
 
+    per_queue = args.per_queue or bench_cfg.per_queue_concurrency
     scheduler = QueueScheduler(
         runner=run_single_cell,
         global_max_workers=bench_cfg.global_max_concurrency,
-        per_queue_concurrency=bench_cfg.per_queue_concurrency,
+        per_queue_concurrency=per_queue,
     )
     records, logs = scheduler.run_all(cells, reps=reps)
 
