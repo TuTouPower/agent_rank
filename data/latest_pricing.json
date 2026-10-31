@@ -102,7 +102,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增110.294亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "OpenCode Go",
@@ -117,7 +117,22 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增110.294亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增110.294亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+  },
+  {
+    "plan": "OpenCode Go",
+    "model": "deepseek-v4.1-flash",
+    "source": "opencode-go",
+    "billing": "subscription",
+    "price_usd": 10.0,
+    "monthly_tokens": 10352000000,
+    "monthly_yi": 103.52000000000001,
+    "real_usd_per_mtok": 0.0009659969088098918,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
+    "notes": "62.112→82.816亿：模型月Usage $80 ÷ 统一标准负载加权价（2026-10-20 官网 Monthly limit $60→$80，共享月池$60已从文档移除，每模型月额度单独计）；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。估算请求173,330/月。官网 Model ID 为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不作为额度主值；同套餐各模型额度不可相加 | 本仓覆盖：OpenCode Go deepseek-v4.1-flash 单模型月额度 $80→$100，额度 ×1.25，price_usd 不变，按 price_usd/(monthly_tokens/1e6) 重算真实单价。"
   },
   {
     "plan": "Step Plan Max (¥699)",
@@ -136,21 +151,6 @@
   },
   {
     "plan": "OpenCode Go",
-    "model": "deepseek-v4.1-flash",
-    "source": "opencode-go",
-    "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 8281600000,
-    "monthly_yi": 82.816,
-    "real_usd_per_mtok": 0.0012074961360123647,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
-    "notes": "15.528→62.112亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。模型月Usage由$15升为永久$60（官网曾标4x限时至9/27，9/30页面撤标按$60常态列示，确认永久；估算请求130,000/月为旧$15档32,500的4倍，交叉一致）。官网 Model ID 现为 deepseek-v4.1-flash。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加 | 本仓覆盖：OpenCode Go deepseek-v4.1-flash 单模型月额度 $60→$80，额度 ×1.33333，price_usd 不变，按 price_usd/(monthly_tokens/1e6) 重算真实单价。"
-  },
-  {
-    "plan": "OpenCode Go",
     "model": "mimo-v2.5",
     "source": "opencode-go",
     "billing": "subscription",
@@ -162,7 +162,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增78.782亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "OpenCode Go",
@@ -177,7 +177,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增78.782亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档；Usage $60。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增78.782亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档；Usage $60。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "ChatGPT Pro 20x",
@@ -193,6 +193,21 @@
     "confidence": "medium",
     "citation": "Plus Luna实测×官方20x；GitHub #8社区美元等效旁证；chatgpt-luna-adoption-round6-2026-09-08.json",
     "notes": "旧2402.4亿→1502.22亿→1411.63亿：Plus Luna实测×官方20x（2026-09-30 折算口径 75.11→70.58 随动）；按截图实际token组成折公开API价，约$1073/周，与社区‘Luna x20不到$1200、Sol x20约$2000’同量级。美元等效仅作池比旁证，不直接换token"
+  },
+  {
+    "plan": "Command Code GOAT",
+    "model": "deepseek-v4.1-flash",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 7246400000,
+    "monthly_yi": 72.464,
+    "real_usd_per_mtok": 0.0014876352395672334,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
+    "notes": "62.112→72.464亿：min(共享月池$70, 模型allowance $80) ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。模型月allowance由$60升为$80（2026-10-20 官网 credits $80；限时 $100 仅 10/20 01:00Z–10/21 01:00Z 24小时，不采用）。官方请求数仅作交叉检查，不作为额度主值；忽略 processing fee；同套餐各模型额度不可相加 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
   },
   {
     "plan": "Step Plan Pro (¥199)",
@@ -223,21 +238,6 @@
     "confidence": "medium",
     "citation": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
     "notes": "restored: official 'V4 Flash (latest)' allowance $60 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $70, model allowance $60) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 154,000 requests/mo. Processing fee ignored; per-model allowances within the plan do not add | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
-  },
-  {
-    "plan": "Command Code GOAT",
-    "model": "deepseek-v4.1-flash",
-    "source": "",
-    "billing": "subscription",
-    "price_usd": 10.78,
-    "monthly_tokens": 6211200000,
-    "monthly_yi": 62.112,
-    "real_usd_per_mtok": 0.0017355744461617722,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://commandcode.ai/docs/plans/goat 官方每模型 allowance 与三段价；https://commandcode.ai/pricing；$10→$70 credits；command-code-goat-deepseek-round2-2026-09-30.json",
-    "notes": "41.408→62.112亿：min(共享月池$70, 模型allowance $60) ÷ 统一标准负载加权价；官网闲时 cached/input/output=$0.003/$0.15/$0.60，高峰2×。模型月allowance由$40升为永久$60（官网估算请求154,000/月与$60档 V4 Flash latest 完全同档，确认永久）。官方请求数仅作交叉检查，不再作为额度主值；忽略 processing fee；同套餐各模型额度不可相加 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
   },
   {
     "plan": "Droid Max",
@@ -481,21 +481,6 @@
   },
   {
     "plan": "OpenCode Go",
-    "model": "deepseek-v4-flash",
-    "source": "opencode-go",
-    "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 3105600000,
-    "monthly_yi": 31.056,
-    "real_usd_per_mtok": 0.0032199897,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
-    "notes": "restored: official Usage $30 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $60, model Usage $30) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 65,000 requests/mo. Per-model allowances within the plan do not add"
-  },
-  {
-    "plan": "OpenCode Go",
     "model": "longcat-2.0",
     "source": "opencode-go",
     "billing": "subscription",
@@ -507,7 +492,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增31.056亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增31.056亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Ollama Max",
@@ -900,6 +885,21 @@
     "notes": "新增188.42亿：月池82B Credits÷统一标准负载混合burn 5.44 credits/token（该模型 cached/input/output=2/100/200 credits/token）；夜间00:00-08:00（北京）consumption×0.8，同credits多换25% token；套餐覆盖 v2.6-pro/v2.6-flash/v2.5-pro/v2.5 共4款文本模型（2026-09-22文档更新+维护者面板互证）；耗尽即停不透支；同套餐各模型额度不可相加（共享 Credits 池按单模型打满）；面板互证：2026-09-22 单日按官方 burn 率应扣 23.47 亿 vs 面板实扣 21.91 亿（−6.6%，夜间0.8×与时区归属解释），burn 率获面板级互证；对照：OpenCode harness 单日实测 mix（cache读92.04%/输入6.08%/输出1.88%）下为 87.72亿，不采用——2026-09-23 裁定低缓存系 OpenCode harness 所致，另一客户端两题 35.72M tok 实测 cache 95.0%，按标准负载；证据 mimo-token-plan-panel-round2-2026-09-23.json、mimo-client-sample-round3-2026-09-23.json；同名档国内外并为一点：月费与单价统一按国际版 MiMo Token Plan Max (Night 0.8x) $100 标价（旧按国内 ¥659÷6.7787≈$97.22），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
+    "plan": "Command Code GOAT",
+    "model": "glm-5.3-flash",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 1980200000,
+    "monthly_yi": 19.802,
+    "real_usd_per_mtok": 0.005443894556105443,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增19.802亿：min(共享月池$70, 模型allowance $80) ÷ 统一标准负载加权价；官网三段价；credits $40→$80（$100 限时至10/17已结束，$80 常态）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+  },
+  {
     "plan": "Claude Max 5x (9/14+)",
     "model": "claude-opus-5.5",
     "source": "",
@@ -987,7 +987,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧4.44亿（请求估算）→16.973亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；official Usage $15->$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧4.44亿（请求估算）→16.973亿：模型月Usage $60 ÷ 统一标准负载加权价；official Usage $15->$60 (reverified 2026-09-30); goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Droid Max",
@@ -1110,21 +1110,6 @@
     "notes": "新增9.42亿：月池4.1B Credits÷统一标准负载混合burn 5.44 credits/token（该模型 cached/input/output=2/100/200 credits/token）；夜间00:00-08:00（北京）consumption×0.8，同credits多换25% token；套餐覆盖 v2.6-pro/v2.6-flash/v2.5-pro/v2.5 共4款文本模型（2026-09-22文档更新+维护者面板互证）；耗尽即停不透支；同套餐各模型额度不可相加（共享 Credits 池按单模型打满）；面板互证：2026-09-22 单日按官方 burn 率应扣 23.47 亿 vs 面板实扣 21.91 亿（−6.6%，夜间0.8×与时区归属解释），burn 率获面板级互证；对照：OpenCode harness 单日实测 mix（cache读92.04%/输入6.08%/输出1.88%）下为 4.39亿，不采用——2026-09-23 裁定低缓存系 OpenCode harness 所致，另一客户端两题 35.72M tok 实测 cache 95.0%，按标准负载；证据 mimo-token-plan-panel-round2-2026-09-23.json、mimo-client-sample-round3-2026-09-23.json；同名档国内外并为一点：月费与单价统一按国际版 MiMo Token Plan Lite (Night 0.8x) $6 标价（旧按国内 ¥39÷6.7787≈$5.75），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
-    "plan": "OpenCode Go",
-    "model": "deepseek-v4-flash-vision-exp",
-    "source": "opencode-go",
-    "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 1552800000,
-    "monthly_yi": 15.528,
-    "real_usd_per_mtok": 0.0064399794,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
-    "notes": "restored: official Usage $15 (reverified 2026-09-30; removed 09-10 as confirmed offline); min(shared monthly pool $60, model Usage $15) / standard-workload blended price; off-peak cached/input/output=$0.003/$0.15/$0.60, peak 2x; official estimate 32,500 requests/mo. Per-model allowances within the plan do not add"
-  },
-  {
     "plan": "Claude Pro",
     "model": "claude-opus-5.5",
     "source": "",
@@ -1182,7 +1167,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增14.87亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增14.87亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "MiMo Token Plan Pro 日间",
@@ -1227,7 +1212,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增13.876亿：min(共享月池$60, 模型Usage $30) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增13.876亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "MiMo V2.6 Flash API",
@@ -1366,6 +1351,21 @@
   },
   {
     "plan": "Command Code GOAT",
+    "model": "claude-haiku-5.5",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 1360500000,
+    "monthly_yi": 13.605,
+    "real_usd_per_mtok": 0.007923557515619257,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增13.605亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；new official row; premium table $20 (cache write $0.125 excluded from standard workload); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+  },
+  {
+    "plan": "Command Code GOAT",
     "model": "gpt-6-luna",
     "source": "",
     "billing": "subscription",
@@ -1497,22 +1497,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧12.461亿（请求估算）→10.563亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；≤256K 标价；>256K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
-  },
-  {
-    "plan": "Command Code GOAT",
-    "model": "glm-5.3-flash",
-    "source": "",
-    "billing": "subscription",
-    "price_usd": 10.78,
-    "monthly_tokens": 1131500000,
-    "monthly_yi": 11.315,
-    "real_usd_per_mtok": 0.0095271763146266,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增11.315亿：min(共享月池$70, 模型allowance $40) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+    "notes": "旧12.461亿（请求估算）→10.563亿：模型月Usage $60 ÷ 统一标准负载加权价；≤256K 标价；>256K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "DeepSeek V4.1 Flash API 闲时",
@@ -1561,6 +1546,21 @@
   },
   {
     "plan": "OpenCode Go",
+    "model": "claude-haiku-5.5",
+    "source": "opencode-go",
+    "billing": "subscription",
+    "price_usd": 10.0,
+    "monthly_tokens": 1020400000,
+    "monthly_yi": 10.204,
+    "real_usd_per_mtok": 0.0098000784,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; <=100K list price; >100K band kept in research variants; goat-opencode-catalogs-round4-2026-10-20.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+  },
+  {
+    "plan": "OpenCode Go",
     "model": "gpt-6-luna",
     "source": "opencode-go",
     "billing": "subscription",
@@ -1572,7 +1572,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增10.204亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；new official row; <=272K list price; >272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增10.204亿：模型月Usage $15 ÷ 统一标准负载加权价；new official row; <=272K list price; >272K band kept in research variants; goat-opencode-catalogs-round3-2026-09-30.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Command Code GOAT",
@@ -1678,6 +1678,21 @@
     "confidence": "high",
     "citation": "minimax.io/blog/minimax-m3 官方",
     "notes": "发布时 $50；未折算：官方绝对 token 表，不套负载"
+  },
+  {
+    "plan": "Command Code GOAT",
+    "model": "ling-3.1-flash",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 997200000,
+    "monthly_yi": 9.972,
+    "real_usd_per_mtok": 0.010810268752507018,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增9.972亿：min(共享月池$70, 模型allowance $100) ÷ 统一标准负载加权价；new official row; per-model credits $20->$100 (reverified 2026-10-16 ~10:36 Beijing: credits table shows a flat $100 with no was/through/creditDeal wording, and RSC budgetUsd=100 with budgetSteps carrying no down-step, so the $100 tier is adopted as the standing tier per the no-end-marker precedent, same as DeepSeek V4.1 Flash $15->$60; effective = min($70 shared pool, $100) = $70; the 2026-10-15T12:30Z scheduled $100 step that was not live at the round1 capture is now live and permanent; three-part price unchanged cached/input/output=$0.06/$0.30/$0.90; goat-ling31-flash-round1-2026-10-15.json; goat-ling31-flash-round2-2026-10-16.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
   },
   {
     "plan": "Cursor Pro+ (Standard)",
@@ -1812,22 +1827,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧9.072亿（请求估算）→8.368亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
-  },
-  {
-    "plan": "OpenCode Go",
-    "model": "minimax-m2.7",
-    "source": "opencode-go",
-    "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 836800000,
-    "monthly_yi": 8.368,
-    "real_usd_per_mtok": 0.011950287,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增8.368亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧9.072亿（请求估算）→8.368亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "GLM Coding Max (老客 ¥469) 闲时",
@@ -1917,7 +1917,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧14.196亿（请求估算）→8.004亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧14.196亿（请求估算）→8.004亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "OpenCode Go",
@@ -1932,7 +1932,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增8.004亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；官网单档；Usage $15；与 v2.5-pro 同 Usage 档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增8.004亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档；Usage $15；与 v2.5-pro 同 Usage 档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "MiMo Token Plan Max 夜间0.8×",
@@ -2400,6 +2400,21 @@
     "notes": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(5, 50, 300)；旧倍率2、旧月额度61.6亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json"
   },
   {
+    "plan": "Kimi 会员 699",
+    "model": "kimi-k3",
+    "source": "kimi-code",
+    "billing": "subscription",
+    "price_usd": 99.0,
+    "monthly_tokens": 5838000000,
+    "monthly_yi": 58.38,
+    "real_usd_per_mtok": 0.016957862,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "199档×官方60/20；kimi-allegretto-quota-round2-2026-10-27.json",
+    "notes": "旧43.53亿→58.38亿：随199档换基（k3.1-pro实测）；继承模型等效，不是K3 1M纯模型实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
     "plan": "MiMo Token Plan Pro 日间",
     "model": "mimo-v2.5-pro",
     "source": "mimo-official",
@@ -2625,6 +2640,21 @@
     "notes": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(12.5, 125, 750)；旧倍率0.8、旧月额度103.216亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json"
   },
   {
+    "plan": "Kimi 会员 199",
+    "model": "kimi-k3",
+    "source": "kimi-code",
+    "billing": "subscription",
+    "price_usd": 39.0,
+    "monthly_tokens": 1946000000,
+    "monthly_yi": 19.46,
+    "real_usd_per_mtok": 0.02004111,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "维护者实测：Allegretto(赠送) k3.1-pro 单日 37362656 ÷ 控制台月总1.92% 直推月池；kimi-allegretto-quota-round2-2026-10-27.json",
+    "notes": "19.46亿（2026-10-27换基）：k3.1-pro 单日37.36M ÷ 月总1.92% 直推；同窗7天9.61%得周池3.89亿、月/周=5.005吻合月池=周池×5；替换旧基14.51亿（2026-07 k3-256k混合ccusage 243.74M/84%反推）——模型等效不同（k3.1-pro vs k3-256k混合），非纯池变化；未折算：面板只存合计；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
     "plan": "OpenCode Go",
     "model": "gpt-5.6-luna",
     "source": "opencode-go",
@@ -2637,7 +2667,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧5.25亿（请求估算）→4.934亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；≤272K 标价；>272K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧5.25亿（请求估算）→4.934亿：模型月Usage $15 ÷ 统一标准负载加权价；≤272K 标价；>272K 档保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Kimi 会员 699",
@@ -2683,21 +2713,6 @@
     "confidence": "high",
     "citation": "platform.claude.com/docs/en/about-claude/pricing；2026-10-08 发布，迄今最便宜最快迷你模型，官方称平均比 Haiku 4.5 便宜 ~75%；≤100K 档 cached $0.01/in $0.10/out $0.50、写 $0.125/5m；>100K 档 5×（cached $0.05/in $0.50/out $2.50、写 $0.625/5m）；按 90/10 分段混合；claude-haiku55-round1-2026-10-08.json",
     "notes": "Anthropic 档混合价 $0.021455/MTok＝≤100K 档 $0.015325（cached 0.01/写5m 0.125/out 0.5）×90%＋>100K 档 $0.076625（cached 0.05/写5m 0.625/out 2.5）×10%；每档 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）；90/10 为 2026-10-08 裁定的 token 近似（社区说法约 90% 请求 <100K）；纯 ≤100K 口径 $0.015325、50/50 口径 $0.045975 不采"
-  },
-  {
-    "plan": "Kimi 会员 699",
-    "model": "kimi-k3",
-    "source": "kimi-code",
-    "billing": "subscription",
-    "price_usd": 99.0,
-    "monthly_tokens": 4353000000,
-    "monthly_yi": 43.53,
-    "real_usd_per_mtok": 0.022742936,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "199档×官方60/20；kimi-adoption-round6-2026-09-08.json",
-    "notes": "旧34.83亿→43.53亿：随199档改用周池×5；继承K3-256K为主的混合负载估算，不是K3 1M纯模型实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegro $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "Command Code GOAT",
@@ -2802,7 +2817,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧4.917亿（请求估算）→4.049亿：min(共享月池$60, 模型Usage $30) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧4.917亿（请求估算）→4.049亿：模型月Usage $30 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Kimi 会员 199",
@@ -2893,21 +2908,6 @@
     "confidence": "medium",
     "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
     "notes": "新增4.036亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
-  },
-  {
-    "plan": "Kimi 会员 199",
-    "model": "kimi-k3",
-    "source": "kimi-code",
-    "billing": "subscription",
-    "price_usd": 39.0,
-    "monthly_tokens": 1451000000,
-    "monthly_yi": 14.51,
-    "real_usd_per_mtok": 0.026878015,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "本机ccusage 243739068/84%反推周额度×Kimi月池5倍；kimi-adoption-round6-2026-09-08.json",
-    "notes": "旧11.61亿→14.51亿：确认Kimi月池=周池×5，旧值误套项目通用4周；样本以k3-256k为主且含kimi-for-coding，非纯K3 1M实测；SWE1.7短时面板的模型/统计窗口不同，未替换基准；ACP14.28为旧模型旁证，不直接采用；未折算：ccusage 只存周合计，无分项；同名档国内外并为一点：月费与单价统一按国际版 Kimi Allegretto $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "GLM Coding Max (新客 ¥1078) 闲时",
@@ -3087,7 +3087,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ 官方每模型 Usage 与三段价格；opencode-go-deepseek-round7-2026-09-30.json",
-    "notes": "旧4.318亿（请求估算）→3.142亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧4.318亿（请求估算）→3.142亿：模型月Usage $15 ÷ 统一标准负载加权价；Off-Peak；Peak 额度为其一半，保留在 research variants；OpenCode 价表未改。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "GLM Coding Pro (新客 ¥538) 闲时",
@@ -3150,19 +3150,34 @@
     "notes": "新增Fast（产品默认）估算：缓存/输入/输出=0.5/3/15；扣费为Standard的2.8995×；沿用同套餐Grok标准基准20.632亿×0.88976378，不是实测；Grok Fast采用维护者当前账号独立反推30.74亿，不套到Composer；round8随标准基准联动，旧Composer Fast额度19.45亿，促销/跨档混杂未剥离；见cursor-adoption-round8-2026-09-06.json"
   },
   {
-    "plan": "OpenCode Go",
-    "model": "kimi-k2.6",
-    "source": "opencode-go",
+    "plan": "Kimi Max 699",
+    "model": "kimi-k3",
+    "source": "",
     "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 301600000,
-    "monthly_yi": 3.016,
-    "real_usd_per_mtok": 0.033156499,
+    "price_usd": 99.0,
+    "monthly_tokens": 2919000000,
+    "monthly_yi": 29.19,
+    "real_usd_per_mtok": 0.033915725,
     "unmetered": null,
     "promo_until": null,
     "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增3.016亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增29.19亿（v2）：Max ¥699 接 Allegro ¥699 价位＝v1 58.38亿×1/2；取消周限额仅留5h+月池；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
+    "plan": "Kimi Ultra 1399",
+    "model": "kimi-k3",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 199.0,
+    "monthly_tokens": 5838000000,
+    "monthly_yi": 58.38,
+    "real_usd_per_mtok": 0.034087016,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增58.38亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生；数值恰同 v1 Allegro；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "GLM Coding Lite (老客 ¥49) 忙时",
@@ -3207,7 +3222,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧3.785亿（请求估算）→2.631亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧3.785亿（请求估算）→2.631亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Command Code GOAT",
@@ -3330,6 +3345,21 @@
     "notes": "新增2.699亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；New models 默认$20。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
   },
   {
+    "plan": "Kimi Pro 199",
+    "model": "kimi-k3",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 39.0,
+    "monthly_tokens": 973000000,
+    "monthly_yi": 9.73,
+    "real_usd_per_mtok": 0.04008222,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增9.73亿（v2）：Pro ¥199 接 Allegretto ¥199 价位＝v1 19.46亿×1/2；取消周限额仅留5h+月池；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
     "plan": "Command Code GOAT",
     "model": "qwen3.6-plus",
     "source": "",
@@ -3420,6 +3450,21 @@
     "notes": "https://learn.chatgpt.com/docs/pricing 三段credits（cache/input/output）Sol=10/100/500，对比(12.5, 125, 750)；旧倍率0.8、旧月额度24.64亿作废；保留Sol基准，按项目统一标准负载重算；见audit-round4-2026-09-05.json"
   },
   {
+    "plan": "Kimi Max 699",
+    "model": "kimi-k2.7-code",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 99.0,
+    "monthly_tokens": 2352000000,
+    "monthly_yi": 23.52,
+    "real_usd_per_mtok": 0.042091837,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增23.52亿（v2）：Max ¥699 接 Allegro ¥699 价位＝v1 47.04亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Max $99 标价（旧按国内 ¥699÷6.7787≈$103.12），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
     "plan": "GLM Coding Lite (新客 ¥118) 闲时",
     "model": "glm-5.3",
     "source": "",
@@ -3433,6 +3478,21 @@
     "confidence": "high",
     "citation": "docs.bigmodel.cn 官方周积分与三段积分系数；standard-token-mix-round1-2026-09-07.json",
     "notes": "统一标准负载；周积分10000，闲时系数2×，周1.030亿×4周=4.12亿；不再取峰谷中位；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
+  },
+  {
+    "plan": "Kimi Ultra 1399",
+    "model": "kimi-k2.7-code",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 199.0,
+    "monthly_tokens": 4704000000,
+    "monthly_yi": 47.04,
+    "real_usd_per_mtok": 0.042304422,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页「Ultra为Max的2倍」+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增47.04亿（v2）：Ultra ¥1399 无 v1 同价对照，按官方 Agent 额度 28/14=2× Max 派生；数值恰同 v1 Allegro；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Ultra $199 标价（旧按国内 ¥1399÷6.7787≈$206.38），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "Cursor Pro",
@@ -3600,6 +3660,36 @@
     "notes": "采用20.6亿：128,937,168×4周×100/25，按一位小数取值；linux.do用户口述每用一刀涨1%与周$100吻合"
   },
   {
+    "plan": "Kimi 会员 99",
+    "model": "kimi-k3",
+    "source": "kimi-code",
+    "billing": "subscription",
+    "price_usd": 19.0,
+    "monthly_tokens": 389000000,
+    "monthly_yi": 3.89,
+    "real_usd_per_mtok": 0.048843188,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "199档×官方4/20；kimi-allegretto-quota-round2-2026-10-27.json",
+    "notes": "旧2.90亿→3.89亿：随199档换基（k3.1-pro实测）；继承模型等效，不是K3 1M纯模型实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
+    "plan": "Kimi Pro 199",
+    "model": "kimi-k2.7-code",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 39.0,
+    "monthly_tokens": 784000000,
+    "monthly_yi": 7.84,
+    "real_usd_per_mtok": 0.049744898,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增7.84亿（v2）：Pro ¥199 接 Allegretto ¥199 价位＝v1 15.68亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Pro $39 标价（旧按国内 ¥199÷6.7787≈$29.36），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
+  },
+  {
     "plan": "OpenCode Go",
     "model": "glm-5.2",
     "source": "opencode-go",
@@ -3612,7 +3702,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增1.94亿：min(共享月池$60, 模型Usage $60) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增1.94亿：模型月Usage $60 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "SuperGrok",
@@ -3855,21 +3945,6 @@
     "notes": "旧40亿→30.74亿；取最大样本xhigh-fast行直接反推，百分比取整区间30.69~30.80亿；同图较小high-fast行24.43亿不采。Standard/Fast不强制raw token严格2×，因为面板按费用扣减且token类型构成不同；官方三段费率2×事实不变；与SuperGrok渠道分开；未折算：面板只给 token 合计与费用 %"
   },
   {
-    "plan": "Kimi 会员 99",
-    "model": "kimi-k3",
-    "source": "kimi-code",
-    "billing": "subscription",
-    "price_usd": 19.0,
-    "monthly_tokens": 290000000,
-    "monthly_yi": 2.9,
-    "real_usd_per_mtok": 0.065517241,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "199档×官方4/20；kimi-adoption-round6-2026-09-08.json",
-    "notes": "旧2.32亿→2.90亿：随199档改用周池×5；继承K3-256K为主的混合负载估算，不是K3 1M纯模型实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Moderato $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
-  },
-  {
     "plan": "SuperGrok Lite",
     "model": "grok-4.6",
     "source": "grok-build",
@@ -4020,6 +4095,21 @@
     "notes": "统一标准负载；周积分10000，忙时系数1×，周0.515亿×4周=2.06亿；不再取峰谷中位；汇率1 USD=6.7787 CNY（2026-09-04 人民币汇率中间价），旧汇率7.2；人民币月费除以汇率换美元；https://www.xinhuanet.com/20260904/4c1ce1cbf39d416997cb9c237d6f5024/c.html"
   },
   {
+    "plan": "OpenCode Go",
+    "model": "step-5-preview",
+    "source": "opencode-go",
+    "billing": "subscription",
+    "price_usd": 10.0,
+    "monthly_tokens": 110700000,
+    "monthly_yi": 1.107,
+    "real_usd_per_mtok": 0.090334237,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增1.107亿：模型月Usage $15 ÷ 统一标准负载加权价；new official paid row (was Free unlimited limited-time on 2026-10-15); Go monthly $15; 4x limited-time $60 with no end date excluded per temp-promo policy; $1/$2.70/cached $0.10; opencode-go-step5-preview-round1-2026-10-16.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+  },
+  {
     "plan": "Kimi 会员 49",
     "model": "kimi-k2.7-code",
     "source": "kimi-code",
@@ -4063,6 +4153,21 @@
     "confidence": "high",
     "citation": "api-docs.deepseek.com",
     "notes": "标价 cached 0.044/in 1.32/out 3.96 × 项目统一标准负载 97.0%/2.50%/0.50%"
+  },
+  {
+    "plan": "Kimi Plus 99",
+    "model": "kimi-k3",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 19.0,
+    "monthly_tokens": 195000000,
+    "monthly_yi": 1.95,
+    "real_usd_per_mtok": 0.097435897,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增1.95亿（v2）：Plus ¥99 接 Moderato ¥99 价位＝v1 3.89亿×1/2；取消周限额仅留5h+月池；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "Droid Max",
@@ -4275,19 +4380,19 @@
     "notes": "15.03→8.63931亿：78.5×0.5/4.54——借20x同框样本隐含权重派生（round9 时间线校正后权重2.61→4.54），非独立实测；单权重跨档沿用仍属假设（Fable5 两档不同为前车之鉴）；claude-fable51-round3/round9"
   },
   {
-    "plan": "Command Code GOAT",
-    "model": "gpt-5.6-sol",
+    "plan": "Kimi Plus 99",
+    "model": "kimi-k2.7-code",
     "source": "",
     "billing": "subscription",
-    "price_usd": 10.78,
-    "monthly_tokens": 92100000,
-    "monthly_yi": 0.921,
-    "real_usd_per_mtok": 0.11704668838219327,
+    "price_usd": 19.0,
+    "monthly_tokens": 157000000,
+    "monthly_yi": 1.57,
+    "real_usd_per_mtok": 0.12101911,
     "unmetered": null,
     "promo_until": null,
     "confidence": "medium",
-    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增0.921亿：min(共享月池$70, 模型allowance $70) ÷ 统一标准负载加权价；官网三段价。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+    "citation": "官方新套餐页+维护者裁定v2=v1×1/2；kimi-v2-plans-round1-2026-10-26.json",
+    "notes": "新增1.57亿（v2）：Plus ¥99 接 Moderato ¥99 价位＝v1 3.14亿×1/2；非独立实测；同名档国内外并为一点：月费与单价统一按国际版 Kimi Plus $19 标价（旧按国内 ¥99÷6.7787≈$14.60），price/currency 仍记国内实付价；额度仍国内档口径，海外同名档绝对 token 未实测，并点仅作价位展示"
   },
   {
     "plan": "ChatGPT Plus",
@@ -4318,6 +4423,21 @@
     "confidence": "medium",
     "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
     "notes": "新增0.851亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；official three-part price; Older models all $20; goat-opencode-catalogs-round3-2026-09-30.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+  },
+  {
+    "plan": "OpenCode Go",
+    "model": "gemini-4-argon-contributor",
+    "source": "opencode-go",
+    "billing": "subscription",
+    "price_usd": 10.0,
+    "monthly_tokens": 76100000,
+    "monthly_yi": 0.761,
+    "real_usd_per_mtok": 0.13140604,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增0.761亿：模型月Usage $30 ÷ 统一标准负载加权价；new official row; Go monthly $30; 2x limited-time $60 with no end date excluded per temp-promo policy; $4/$20/cached $0.20; Not ZDR; opencode-go-gemini4-argon-round1-2026-10-15.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Ollama Pro",
@@ -4572,7 +4692,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧0.571亿（请求估算）→0.485亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧0.571亿（请求估算）→0.485亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Claude Sonnet 5.5 API",
@@ -4590,6 +4710,21 @@
     "notes": "标价 cached 0.1/in 2.0/out 10.0、缓存写(5m) $2.5 × Anthropic 统一负载 97.0%/2.50%/0.50%（普通输入份额按5分钟缓存写入价计）"
   },
   {
+    "plan": "Command Code GOAT",
+    "model": "claude-sonnet-5.5",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 50800000,
+    "monthly_yi": 0.508,
+    "real_usd_per_mtok": 0.21220472440944882,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增0.508亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；official three-part price; standalone table $10 (launched 2026-09-28); cache write $2.50 excluded from standard workload; cached read $0.20->$0.10 (channel now follows the 2026-10-08 vendor cut, reverified 2026-10-20); goat-opencode-catalogs-round4-2026-10-20.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
+  },
+  {
     "plan": "OpenCode Go",
     "model": "qwen3.8-max",
     "source": "opencode-go",
@@ -4602,7 +4737,7 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增0.465亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增0.465亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
   },
   {
     "plan": "Cursor Ultra (Other Models)",
@@ -4677,7 +4812,22 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧0.381亿（请求估算）→0.34亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "旧0.381亿（请求估算）→0.34亿：模型月Usage $15 ÷ 统一标准负载加权价；官网单档。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+  },
+  {
+    "plan": "Google AI Pro",
+    "model": "gemini-4-argon",
+    "source": "antigravity",
+    "billing": "subscription",
+    "price_usd": 19.99,
+    "monthly_tokens": 66000000,
+    "monthly_yi": 0.66,
+    "real_usd_per_mtok": 0.30287879,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "low",
+    "citation": "X @leo114119 推文截图（维护者提供）：第三方网关面板 Gemini 4 Argon·7天 已用 15.1%，网关统计 23 次调用（输入 109K／输出 75.1K 含推理 28K／缓存读 955K，命中率 90%）；gemini-argon-round1-2026-10-16.json",
+    "notes": "新增0.66亿：首个 Gemini 4 Argon 采用点（低缓存档）。段 worth $1.0645（cache 0.955M×$0.10＋入 0.109M×$2＋出 0.0751M×$10；引入价至 2026-11-30，其后 $0.2/$4/$20 须复核，输出含 thinking 与面板「推理计入输出」一致）÷15.1pp＝$0.0705/pp，周 worth $7.05×4周 ÷ 低缓存档混合价 $0.425/MTok。官方论坛 2026-10-15 确认 Argon 为 Pro 独立 weekly-only 周池（无 5 小时条），不与 Gemini 3.8 Flash 合池；面板其余各池均 0%，23 次调用用量归 Argon 为推断。帖主反推周限约 $10 为取整上界——若推理 28K 在输出外另计则周 $8.90（0.84亿）。raw 口径 0.30亿、标准档口径 1.43亿留作对照不采；同套餐 Gemini 合池周 worth $123.42 的 1/17，与「少的可怜」一致。样本 15.1pp、单一推文、第三方网关面板 → low，待第二样本复核。证据：gemini-argon-round1-2026-10-16.json。"
   },
   {
     "plan": "GPT-5.6 Terra API",
@@ -4756,21 +4906,6 @@
   },
   {
     "plan": "Command Code GOAT",
-    "model": "claude-sonnet-5.5",
-    "source": "",
-    "billing": "subscription",
-    "price_usd": 10.78,
-    "monthly_tokens": 34000000,
-    "monthly_yi": 0.34,
-    "real_usd_per_mtok": 0.3170588235294117,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增0.34亿：min(共享月池$70, 模型allowance $10) ÷ 统一标准负载加权价；official three-part price; standalone table $10 (launched 2026-09-28); cache write $2.50 excluded from standard workload; channel catalog price unchanged by vendor cached-read cut (2026-10-08); goat-opencode-catalogs-round3-2026-09-30.json; claude-haiku55-round1-2026-10-08.json。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
-  },
-  {
-    "plan": "Command Code GOAT",
     "model": "glm-5.2-fast",
     "source": "",
     "billing": "subscription",
@@ -4786,21 +4921,6 @@
   },
   {
     "plan": "OpenCode Go",
-    "model": "grok-4.6",
-    "source": "opencode-go",
-    "billing": "subscription",
-    "price_usd": 10.0,
-    "monthly_tokens": 26500000,
-    "monthly_yi": 0.265,
-    "real_usd_per_mtok": 0.37735849,
-    "unmetered": null,
-    "promo_until": null,
-    "confidence": "medium",
-    "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "旧0.279亿（请求估算）→0.265亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；≤200K 标价；>200K 价翻倍，保留在 research variants。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
-  },
-  {
-    "plan": "OpenCode Go",
     "model": "grok-4.7",
     "source": "opencode-go",
     "billing": "subscription",
@@ -4812,7 +4932,22 @@
     "promo_until": null,
     "confidence": "medium",
     "citation": "https://opencode.ai/docs/go/ official per-model Usage and three-part pricing; opencode-go-round5-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
-    "notes": "新增0.265亿：min(共享月池$60, 模型Usage $15) ÷ 统一标准负载加权价；≤200K 标价；>200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+    "notes": "新增0.265亿：模型月Usage $15 ÷ 统一标准负载加权价；≤200K 标价；>200K 价翻倍，保留在 research variants；mimo-v26-grok47-catalogs-round1-2026-09-22.json。官方请求数仅作交叉检查，不再作为额度主值；同套餐各模型额度不可相加"
+  },
+  {
+    "plan": "Command Code GOAT",
+    "model": "gpt-5.6-sol",
+    "source": "",
+    "billing": "subscription",
+    "price_usd": 10.78,
+    "monthly_tokens": 26300000,
+    "monthly_yi": 0.263,
+    "real_usd_per_mtok": 0.4098859315589353,
+    "unmetered": null,
+    "promo_until": null,
+    "confidence": "medium",
+    "citation": "https://commandcode.ai/docs/plans/goat official per-model allowance and three-part pricing; https://commandcode.ai/pricing; $10->$70 credits; code-subscriptions-round1-2026-09-06.json; goat-opencode-catalogs-round3-2026-09-30.json",
+    "notes": "新增0.263亿：min(共享月池$70, 模型allowance $20) ÷ 统一标准负载加权价；官网三段价；credits $70→$20（2026-10-20）。忽略 processing fee；同套餐各模型额度不可相加；无面板 token+% 截图，按官方绝对credits+价表 | 本仓覆盖：Command Code GOAT 月费 10→10.78，月额度不变，按新月费重算真实单价。"
   },
   {
     "plan": "Claude Opus 5.5 API",

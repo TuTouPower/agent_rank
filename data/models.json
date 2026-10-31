@@ -63,6 +63,12 @@
     "id": "gemini-3.8-flash-low"
   },
   {
+    "id": "gemini-4-argon"
+  },
+  {
+    "id": "gemini-4-argon-contributor"
+  },
+  {
     "id": "glm-5"
   },
   {
@@ -160,6 +166,9 @@
   },
   {
     "id": "kimi-k3"
+  },
+  {
+    "id": "ling-3.1-flash"
   },
   {
     "id": "longcat-2.0"

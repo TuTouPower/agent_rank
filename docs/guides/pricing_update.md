@@ -47,7 +47,7 @@ ______________________________________________________________________
 
 改动会写入该行 `notes`（接在上游 `decision_note` 后）：
 
-1. **OpenCode Go × deepseek-v4.1-flash**（本仓 id `deepseek-v4.1-flash`）：官网单模型月额度 $60→$80；`monthly_tokens` / `monthly_yi` 按 `80/60` 放大；`price_usd` 不变；`real_usd_per_mtok = price_usd / (monthly_tokens / 1e6)`。其余 DeepSeek 行（V4 Flash $30、V4 Pro $15、V4 Flash Vision Exp $15）直接用上游值，不再整体放大。
+1. **OpenCode Go × deepseek-v4.1-flash**（本仓 id `deepseek-v4.1-flash`）：官网单模型月额度 $80→$100；`monthly_tokens` / `monthly_yi` 按 `100/80` 放大；`price_usd` 不变；`real_usd_per_mtok = price_usd / (monthly_tokens / 1e6)`。其余 DeepSeek 行（V4 Pro $15）直接用上游值，不再整体放大。
 2. **Command Code GOAT**：`price_usd` 从 10 改为 10.78；月额度不变；仅按新月费重算 `real_usd_per_mtok`。
 
 ______________________________________________________________________

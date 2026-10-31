@@ -82,17 +82,17 @@ def test_pricing_row_fields_and_sortable(fixture_models, fixture_adopted):
 
 
 def test_opencode_deepseek_override(fixture_models, fixture_adopted):
-    """AC-004：OpenCode Go × deepseek-v4.1-flash 额度 ×80/60，月费不变，真实单价变小，notes 含覆盖说明。"""
+    """AC-004：OpenCode Go × deepseek-v4.1-flash 额度 ×100/80，月费不变，真实单价变小，notes 含覆盖说明。"""
     latest, _ = up.build_pricing(fixture_models, fixture_adopted)
     row = next(r for r in latest if r["plan"] == "OpenCode Go" and r["model"] == "deepseek-v4.1-flash")
-    scale = 80 / 60
+    scale = 100 / 80
     assert row["price_usd"] == 10.0
-    assert row["monthly_tokens"] == pytest.approx(1552800000 * scale)
-    assert row["monthly_yi"] == pytest.approx(15.528 * scale)
+    assert row["monthly_tokens"] == pytest.approx(2070400000 * scale)
+    assert row["monthly_yi"] == pytest.approx(20.704 * scale)
     expected_real = 10.0 / (row["monthly_tokens"] / 1e6)
     assert row["real_usd_per_mtok"] == pytest.approx(expected_real)
-    assert row["real_usd_per_mtok"] < 0.0064399794
-    assert row["notes"] and "本仓覆盖" in row["notes"] and "60" in row["notes"] and "80" in row["notes"]
+    assert row["real_usd_per_mtok"] < 0.0048299845
+    assert row["notes"] and "本仓覆盖" in row["notes"] and "80" in row["notes"] and "100" in row["notes"]
     assert row["source"] == "opencode-go"
 
 
@@ -113,7 +113,7 @@ def test_opencode_deepseek_override_via_local_id():
     latest, _ = up.build_pricing(models, adopted)
     assert len(latest) == 1
     assert latest[0]["model"] == "deepseek-v4.1-flash"
-    assert latest[0]["monthly_tokens"] == 8000000
+    assert latest[0]["monthly_tokens"] == 7500000
     assert "本仓覆盖" in latest[0]["notes"]
 
 
