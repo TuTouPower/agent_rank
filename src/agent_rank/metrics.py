@@ -486,3 +486,77 @@ def parse_mcode_metrics(
                 out_toks = int(m_out.group(1))
 
     return ttft, decode_window, source, in_toks, out_toks, used_tools
+
+
+def parse_claude_code_metrics(
+    lines: list[tuple[float, str]],
+) -> tuple[float | None, float | None, str | None, int | None, int | None, bool]:
+    """claude code (claude -p --output-format stream-json) 指标解析。
+
+    - TTFT: 首个 thinking_delta / text_delta 到达时刻
+    - 生成窗口: 最后一条内容增量到达时刻减去 TTFT
+    - 来源: claude-code:last_delta_minus_ttft
+    - 账单输入 = input_tokens + cache_creation + cache_read（取自最终 result 事件）
+    - used_tools: content_block_start 的 tool_use / server_tool_use
+    """
+    ttft: float | None = None
+    last_delta_t: float | None = None
+    in_toks: int | None = None
+    out_toks: int | None = None
+    used_tools: bool = False
+
+    for t, line in lines:
+        try:
+            o = json.loads(line)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if not isinstance(o, dict):
+            continue
+
+        evt = o.get("event") if isinstance(o.get("event"), dict) else {}
+        evt_type = evt.get("type")
+
+        if evt_type == "content_block_start":
+            block = evt.get("content_block") if isinstance(evt.get("content_block"), dict) else {}
+            if block.get("type") in ("tool_use", "server_tool_use"):
+                used_tools = True
+        elif evt_type == "content_block_delta":
+            delta = evt.get("delta") if isinstance(evt.get("delta"), dict) else {}
+            if delta.get("type") in ("thinking_delta", "text_delta"):
+                if ttft is None:
+                    ttft = t
+                last_delta_t = t
+
+        if o.get("type") == "result":
+            usage = o.get("usage") if isinstance(o.get("usage"), dict) else {}
+            raw_in = usage.get("input_tokens") or 0
+            cached_in = (usage.get("cache_creation_input_tokens") or 0) + (usage.get("cache_read_input_tokens") or 0)
+            if raw_in + cached_in > 0:
+                in_toks = raw_in + cached_in
+            if usage.get("output_tokens") is not None:
+                out_toks = usage["output_tokens"]
+
+    decode_window: float | None = None
+    source: str | None = None
+    if ttft is not None and last_delta_t is not None and last_delta_t >= ttft:
+        decode_window = round(last_delta_t - ttft, 3)
+        source = "claude-code:last_delta_minus_ttft"
+
+    return ttft, decode_window, source, in_toks, out_toks, used_tools
+
+
+def parse_claude_code_error(lines: list[tuple[float, str]]) -> str | None:
+    """提取 claude code 最终 result 的错误；无错误返回 None。"""
+    for _, line in reversed(lines):
+        try:
+            o = json.loads(line)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if isinstance(o, dict) and o.get("type") == "result":
+            if o.get("is_error"):
+                return str(o.get("result") or o.get("terminal_reason") or "claude code error")[:300]
+            term = o.get("terminal_reason")
+            if term and term not in ("success", "completed"):
+                return f"terminal_reason={term}"
+            return None
+    return None

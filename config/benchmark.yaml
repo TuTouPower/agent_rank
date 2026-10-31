@@ -178,3 +178,11 @@ cells:
     harness: "kimi-code"
     effort: "max"
     queue: "kimi"
+
+  # Claude Code 官方 CLI：opus 别名实测解析为 claude-opus-5-5
+  - model: "claude-opus-5.5"
+    alias: "opus"
+    source: "claude-code"
+    harness: "claude-code"
+    effort: "high"
+    queue: "claude-code"

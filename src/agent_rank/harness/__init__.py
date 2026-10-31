@@ -6,6 +6,7 @@ from agent_rank.harness.kimi import KimiHarness
 from agent_rank.harness.antigravity import AntigravityHarness
 from agent_rank.harness.mimo import MimoHarness
 from agent_rank.harness.mcode import McodeHarness
+from agent_rank.harness.claude_code import ClaudeCodeHarness
 
 
 def get_harness(name: str) -> BaseHarness:
@@ -18,12 +19,14 @@ def get_harness(name: str) -> BaseHarness:
         "codex": CodexHarness,
         "kimi-code": KimiHarness,
         "antigravity": AntigravityHarness,
+        "claude-code": ClaudeCodeHarness,
         # 别名向下兼容
         "mcode": McodeHarness,
         "mimo": MimoHarness,
         "grok": GrokHarness,
         "kimi": KimiHarness,
         "agy": AntigravityHarness,
+        "claude": ClaudeCodeHarness,
     }
     cls = mapping.get(name)
     if not cls:

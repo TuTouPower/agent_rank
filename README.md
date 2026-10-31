@@ -46,6 +46,7 @@
     - `kimi-code`：session 落盘的 `llmServerDecodeMs`。
     - `codex`：事件流无生成时间戳，字段为空（None）。
     - `antigravity`：最后一条内容增量（`text_delta`）到达时刻减去 TTFT。
+    - `claude-code`：最后一条内容增量（`thinking_delta` / `text_delta`）到达时刻减去 TTFT。
 - **两个 TPS**：
     - **端到端 TPS** = `输出 token ÷ wall`（全流程吞吐；在 200K 场景下受预填固定时间摊薄影响，与模型输出 token 数量呈强正相关）。
     - **生成 TPS** = `输出 token ÷ 生成时间窗`（纯流式生成吞吐；剔除了超长输入的预填耗时稀释，是衡量底层物理生成速度的核心指标）。无生成时间窗时为空。
