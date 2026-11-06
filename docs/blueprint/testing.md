@@ -8,6 +8,23 @@
 
 项目自身测试落地后，把 `test_cmd` 换成项目技术栈命令，或在契约命令之后追加。不要把空的 `tests/` 写进命令：pytest 收集到 0 条会以退出码 5 失败。
 
+## verification_policy
+
+project_configured
+
+## verification_notes
+
+本仓验证范围由 `testing.md` 门禁章节已落地的命令界定：`doctor_cmd` 做环境前置（契约测试可成功收集、`md_kx` 在 PATH）；`test_cmd` 跑模板工具链轻量契约（pytest marker `contract`：解析、文档结构、清理 CLI 等）与项目单测（`python3 -m pytest tests -q`）。默认命令不建临时 git 仓库、不派发 worktree；任一检查非零退出则停止后续验收；收集成功只证明可收集，不等于测试通过。
+
+不适用门禁及理由（均为本文件既有约定）：
+
+- 工厂仓全量自测（含调度 / 合并 / 同步集成，命令 `pytest .repo_template/tests -q` 无 `-m`）只在模板工厂跑，消费仓不执行。
+- 独立业务黑盒验收（`blackbox_verify` 写「无」）：模板默认不提供该命令；消费仓 `test_cmd` 只覆盖模板契约冒烟，不能代替业务验收，也不能代替工厂对工具链 Git / 调度场景的全量集成测试。
+
+## gate_timeout_seconds
+
+1800
+
 ## doctor_cmd
 
 环境前置检查：契约测试可成功收集；另需 `md_kx` 在 PATH（Markdown 格式化，见 `.repo_template/scripts/md_format.py`）。
@@ -31,8 +48,6 @@ python3 -m pytest tests -q
 ## blackbox_verify
 
 无
-
-模板默认不提供独立的业务黑盒验收命令。消费仓默认 `test_cmd` 只覆盖模板契约冒烟，不能代替业务验收，也不能代替工厂对工具链 Git / 调度场景的全量集成测试。
 
 ## Schema / codegen 验证
 

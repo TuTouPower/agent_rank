@@ -1,66 +1,84 @@
----
-tid: "t001"
-slug: "corpus_django_200k"
-title: "公开站语料与任务：django 6.1.1 切片（10K/100K/200K）+ 公开任务文本"
-status: "done"
-branch: "t001_corpus_django_200k"
-worktree: ""
-review_level: "single"
-review_limit: "5"
-verify_limit: "5"
-diff_anchor: "938f3534effe9f3cc6ebe15f426ff83fae27addf"
-depends_on: ""
-conflicts_with: ""
-note: ""
----
+# Task spec
 
-# Task 过程总账
+## 背景
 
-front matter 只经 `task.py` 修改；reviewer 只写对应 `review_*.md`。
+公开基准契约（`docs/specs/public_site_spec.md`）要求语料为 `django/django` 的有序切片，公开可重建。当前 `fixtures/` 为占位，旧私有语料已删除。本 task 建立公开语料管线和公开任务文本。
 
-## 实施笔记
+## 契约区
 
-执行期记录关键步骤、决策、验证、阻塞和用户批准的新轮次上限。
+### 范围
 
-创建期不预测实施步骤。只记有追溯价值的内容；无事项时写“无”。
+- pin `django/django` tag `6.1.1`（commit `249b13d6e93ee3164dee8ed1775395622a50c337`），获取其源码与文档。
+- 只收源码和文档：排除测试、迁移、locale、生成文件。
+- 构建 10K/100K/200K 三档 cl100k 切片与文件清单（manifest），路径有序、最后一文件可被截断。
+- 公开任务文本（中文，200K 场景使用）。
+- 切片正文、清单、任务文本入库；更新 `.gitignore`。
 
-- 编写 `scripts/build_django_corpus.py`：pin `django/django` tag 6.1.1 (commit `249b13d6e93ee3164dee8ed1775395622a50c337`)，收集 `django/` 与 `docs/`，排除 tests/、js_tests/、tests.py、migrations/、locale/、构建配置与二进制。
-- 按 cl100k 计数精确组装 10K, 100K, 200K 三档切片与 manifest，且 10K 为 100K 字节前缀、100K 为 200K 字节前缀。
-- 更新 `.gitignore` 移除对 `fixtures/input_*.txt` 的忽略，建立软链接兼容原有代码引用。
-- 在 `prompts/task_200k.md` 和 `fixtures/task_200k.md` 写入评测任务文本（包含分层、模块职责、数据流、技术选型，严禁工具与读写文件）。
-- 落地 `tests/test_django_corpus.py` 覆盖 AC-001 ~ AC-005。
-- 根据 Round 1 review 意见修复 `tests.py` 漏排除及 commit 校验。
+### 非范围
 
-## Review 处置
+- 不做调度、采集、报告（t002/t003）。
+- 不做一句话/10K/100K 的任务正文与页面形态。
+- 不改 `public_site_spec.md`。
 
-每个结构化 finding 一行。`已修` 表示本 task 已修复；`遗留` 必须指向 `pNNN` 或 follow-up tid；`撤回` 必须写清理由。critical/important 未解决时不得 PASS。
+### 验收标准
 
-### Round 1 (2026-09-22 13:45 UTC+8)
+<!-- 规范（门禁必留，不得删除） -->
 
-|finding_id|severity|status|rationale|fix_ref|
-|---|---|---|---|---|
-|t001_gen_f001|important|已修|过滤规则增加对 tests.py 及测试单文件的排除，重构切片|scripts/build_django_corpus.py:91|
-|t001_gen_f002|important|已修|ensure_django_source 增加 git rev-parse HEAD 校验 pin commit|scripts/build_django_corpus.py:53|
-|t001_gen_f003|minor|撤回|fixtures/task_200k.md 保持与 prompts 同步满足双向引用兼容|prompts/task_200k.md|
-|t001_gen_f004|minor|撤回|临时路径仅为本地缓存优先探测，无则自动 clone，不破坏可移植性|scripts/build_django_corpus.py:46|
-|t001_gen_f005|minor|撤回|当前切片档位最后一文件经实际断言确属截断，后续档位调整若有需要再扩展|scripts/build_django_corpus.py:170|
-|t001_gen_f006|minor|撤回|testing.md 格式需与模板契约测试严格匹配，环境已有全局带 tiktoken 的 pytest|docs/blueprint/testing.md:26|
+只写可观察、可独立验证的行为；每条使用稳定且不复用的 `AC-NNN`。需真实部署或人工环境验证时在编号前加 `[deploy]`。创建时均为未勾选（`- [ ]`）；实施验证通过后由实施 Agent 就地打勾（`- [x]`）；由 Review Agent 独立复核打勾真实性。技术选型不作为行为 AC。review 判 FAIL 且需修改交付内容时，实施 Agent 撤回全部打勾，修复并重验后重新打勾；reviewer 用 `TICK-VALID` / `TICK-VOID` 逐条判定。
 
-## 收尾报告
+<!-- /规范 -->
 
-### 验收与验证
+- [ ] AC-001：构建脚本按 pin 的 tag/commit 获取 `django/django`；纳入的文件只含源码与文档，清单中无 `tests/`、`migrations/`、`locale/`、生成文件路径。
+- [ ] AC-002：产出 10K/100K/200K 三档切片与 manifest；各档 cl100k token 计数与档位一致（10K/100K/200K），最后一文件允许截断。
+- [ ] AC-003：10K 切片是 100K 切片的字节前缀，100K 切片是 200K 切片的字节前缀。
+- [ ] AC-004：切片正文、manifest、任务文本在 git 追踪下；仓库内无内部私有语料或旧跑分。
+- [ ] AC-005：任务文本为单一公开文件：中文、自然长度，要求分层/模块职责/数据流/技术选型，禁止工具与读写文件。
 
-- spec：[`spec.md`](spec.md)
-- 结果：全部满足
-- 测试：pytest .repo_template/tests -q -m contract (132 passed)；pytest tests -q (5 passed)
-- 黑盒：未定义（blueprint/testing.md 中 blackbox_verify 声明为“无”）
-- review：Round 2 PASS（review_level=single, review_general.md verdict=PASS, review_scope=ok）
-- AC 证据：见 `handoff.json`
+### 可测试性声明
 
-### 结果摘要
+<!-- 规范（门禁必留，不得删除） -->
 
-- 完成 Django 6.1.1 评测切片构建脚本 `scripts/build_django_corpus.py`，排除所有测试用例、测试单文件、migrations、locale 与构建静态文件。
-- 生成 10K, 100K, 200K 三档精确 cl100k token 切片与 manifest，且 10K 严格为 100K 字节前缀、100K 严格为 200K 字节前缀。
-- 更新 `.gitignore` 追踪 `fixtures/input_*.txt` 并建立软链接。
-- 提供中文 200K 场景架构评测任务文本 `prompts/task_200k.md`（含禁止工具与读写文件约束）。
-- 落地 `tests/test_django_corpus.py` 自动化测试并通过。
+逐条说明不可自动测试的 AC 及替代验证；全部可测则写“全部 AC 可自动测试”。
+
+<!-- /规范 -->
+
+- AC-001：需网络访问 GitHub 与 `git`（首次构建下载 django）；替代验证：构建脚本退出码 0 + manifest 记录 commit 与文件清单，测试对已构建清单做路径规则断言（无需网络）。
+- AC-002、AC-003、AC-004、AC-005：全部可自动测试（tiktoken 计数、字节前缀、`git ls-files`、文本规则）。
+
+## 上下文区
+
+- 来源：`docs/specs/public_site_spec.md` §3、§11（2026-09-22 用户确认）
+
+### 有意不测
+
+- 一句话场景：MVP 不跑，无对应任务正文。
+- 10K/100K 页面形态：MVP 不上站。
+
+### 测试策略
+
+- pytest：清单路径排除规则；切片 token 计数；字节前缀嵌套；任务文本存在与要求检查。
+- 构建脚本从本地克隆重建，重跑产物一致。
+
+### 未知契约清单
+
+<!-- 规范（门禁必留，不得删除） -->
+
+未核实的外部契约标为 `UNVERIFIED-BLOCKING` 或 `UNVERIFIED-SPIKE`；核实后改写为结论和验证方式。无则写“无”。
+
+<!-- /规范 -->
+
+- `django/django` 6.1.1 目录构成与排除规则：已通过浅克隆实际 tag 文件树核实。源码位于 `django/`，文档位于 `docs/`；排除 `tests/`、`js_tests/`、`scripts/`、`extras/`、所有 `migrations/`、所有 `locale/`、构建配置与二进制文件。规则直接由构建脚本和单元测试固化断言。
+
+### 风险与回退
+
+- 风险：文件筛选规则排除文档或不排除生成物；切片 token 计数与档位有偏差。
+- 回退：重跑构建脚本重建切片；规则错误由测试失败暴露，修规则重建。
+
+### 依赖与约束
+
+- 无前置 task；需要网络、`git`、`tiktoken`。
+- 200K 切片正文入库（约 1.5MB），内容为 BSD 许可的公开代码。
+
+### Finalization 时更新的 blueprint
+
+- `docs/blueprint/architecture.md`：语料构建模块（pin、档位、排除规则）。

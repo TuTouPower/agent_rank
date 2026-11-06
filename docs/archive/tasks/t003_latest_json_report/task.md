@@ -1,58 +1,80 @@
----
-tid: "t003"
-slug: "latest_json_report"
-title: "latest.json 报告：最新 batch、上站规则、中位数"
-status: "done"
-branch: "t003_latest_json_report"
-worktree: ""
-review_level: "single"
-review_limit: "5"
-verify_limit: "5"
-diff_anchor: "122f59268ad6e13cbe90fb1ea52858039b14a66e"
-depends_on: "t002"
-conflicts_with: ""
-note: ""
----
+# Task spec
 
-# Task 过程总账
+## 背景
 
-front matter 只经 `task.py` 修改；reviewer 只写对应 `review_*.md`。
+契约 §6/§7.2 要求 `latest.json` 由 `results.jsonl` 重新生成：每个格子只看最新 batch、上站规则、中位数、覆盖写。本 task 实现报告脚本。
 
-## 实施笔记
+## 契约区
 
-执行期记录关键步骤、决策、验证、阻塞和用户批准的新轮次上限。
+### 范围
 
-创建期不预测实施步骤。只记有追溯价值的内容；无事项时写“无”。
+- `report.py`：读 `results.jsonl`（契约 §7.1 schema）→ 生成 `latest.json`。
+- 上站规则与中位数计算。
+- 单测（构造 `results.jsonl` fixture）。
 
-- 实现报告生成核心模块 `src/agent_rank/report.py` 与入口脚本 `report.py`。
-- 实现最新 batch 锁定与历史 batch 隔离机制（更早 batch 不补位）。
-- 落地完整上站门槛过滤：有效调用筛选（排除失败与 out_tokens < 500）、有效次数 >= 2 门槛、对方账单输入 token >= cl100k / 2 门槛。
-- codex 无生成窗口格子正常上站且 `gen_tps` 输出为 null。
-- 所有中位数聚合指标严格仅由有效调用计算。
-- 覆盖写入 `latest.json` 并按端到端 TPS 降序排列。
-- 编写包含多种格子边界用例的单测 `tests/test_report.py`，全量测试 16 passed。
+### 非范围
 
-## Review 处置
+- 不渲染页面（站点仓库负责）。
+- 不重算原始指标（由 t002 写入）。
 
-每个结构化 finding 一行。`已修` 表示本 task 已修复；`遗留` 必须指向 `pNNN` 或 follow-up tid；`撤回` 必须写清理由。critical/important 未解决时不得 PASS。
+### 验收标准
 
-### Round 1 (2026-09-22 14:25 UTC+8)
+<!-- 规范（门禁必留，不得删除） -->
 
-Round 1 零 finding。
+只写可观察、可独立验证的行为；每条使用稳定且不复用的 `AC-NNN`。需真实部署或人工环境验证时在编号前加 `[deploy]`。创建时均为未勾选（`- [ ]`）；实施验证通过后由实施 Agent 就地打勾（`- [x]`）；由 Review Agent 独立复核打勾真实性。技术选型不作为行为 AC。review 判 FAIL 且需修改交付内容时，实施 Agent 撤回全部打勾，修复并重验后重新打勾；reviewer 用 `TICK-VALID` / `TICK-VOID` 逐条判定。
 
-## 收尾报告
+<!-- /规范 -->
 
-### 验收与验证
+- [ ] AC-001：每个格子只取最新 `batch_id`；更早 batch 不参与，不补位。
+- [ ] AC-002：最新 batch 有效次数 < 2 的格子不上站；原始行保留在 `results.jsonl`。
+- [ ] AC-003：输出 token < 500 的调用无效；调用失败且补测后仍失败的不计入。
+- [ ] AC-004：对方账单输入 token < 切片 cl100k 一半的格子不上站。
+- [ ] AC-005：无生成窗口的格子（codex）照常上站，生成 TPS 为 null。
+- [ ] AC-006：`latest.json` 覆盖写，行数等于上站格子数；字段含场景、`model`、`effort`、`source`、`harness`、有效次数、端到端 TPS 中位数、生成 TPS 中位数、TTFT 中位数、输出 token 中位数、对方账单输入 token 中位数、`batch_id`、生成时间；按端到端 TPS 降序。
+- [ ] AC-007：各项中位数由有效次数计算，不是全部次数。
 
-- spec：[`spec.md`](spec.md)
-- 结果：全部满足
-- 测试：pytest .repo_template/tests -q -m contract (132 passed)；pytest tests -q (16 passed)
-- 黑盒：未定义（blueprint/testing.md 中 blackbox_verify 声明为“无”）
-- review：Round 1 PASS（review_level=single, general_verdict=PASS, review_scope=ok）
-- AC 证据：见 `handoff.json`
+### 可测试性声明
 
-### 结果摘要
+<!-- 规范（门禁必留，不得删除） -->
 
-- 实现 `src/agent_rank/report.py` 与 `report.py`。
-- 完整实现最新 batch 隔离、有效样本过滤、输入 token 半数门槛、codex 生成 TPS 空值兼容与中位数计算。
-- 按端到端 TPS 降序覆盖输出 `latest.json`。
+逐条说明不可自动测试的 AC 及替代验证；全部可测则写“全部 AC 可自动测试”。
+
+<!-- /规范 -->
+
+- 全部 AC 可自动测试（用构造的 `results.jsonl` fixture 运行报告脚本并断言输出）。
+
+## 上下文区
+
+- 来源：`docs/specs/public_site_spec.md` §6/§7.2（2026-09-22 用户确认）
+
+### 有意不测
+
+- 页面渲染与部署：不在本仓。
+- 历史数据迁移：旧跑分删除，不做格式转换。
+
+### 测试策略
+
+- pytest：每条规则一个用例，边界覆盖（恰好 2 次有效、恰好 500 输出、恰好一半账单输入、空表）。
+
+### 未知契约清单
+
+<!-- 规范（门禁必留，不得删除） -->
+
+未核实的外部契约标为 `UNVERIFIED-BLOCKING` 或 `UNVERIFIED-SPIKE`；核实后改写为结论和验证方式。无则写“无”。
+
+<!-- /规范 -->
+
+- 无。
+
+### 风险与回退
+
+- 风险：最新 batch 判定与排除规则解释偏差。
+- 回退：`latest.json` 可再生，无状态；修正规则后重跑。
+
+### 依赖与约束
+
+- 依赖 t002 的 `results.jsonl` schema。
+
+### Finalization 时更新的 blueprint
+
+- `docs/blueprint/architecture.md`：报告模块。

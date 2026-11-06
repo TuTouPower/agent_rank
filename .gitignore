@@ -41,3 +41,7 @@ docs/runtime/
 
 # CommandCode local runtime state
 .commandcode/
+
+# 同步自模板（repo-template-sync）
+/data/
+.repo_template/sync_state.json

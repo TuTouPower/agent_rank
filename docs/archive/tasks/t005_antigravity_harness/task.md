@@ -1,56 +1,87 @@
----
-tid: "t005"
-slug: "antigravity_harness"
-title: "新增 antigravity (agy) harness 适配与 200K 评测支持"
-status: "done"
-branch: "t005_antigravity_harness"
-worktree: ""
-review_level: "single"
-review_limit: "5"
-verify_limit: "5"
-diff_anchor: "912db344fc55e1906ab388010038466bd3a8dc99"
-depends_on: ""
-conflicts_with: ""
-note: ""
----
+# Task spec
 
-# Task 过程总账
+## 背景
 
-front matter 只经 `task.py` 修改；reviewer 只写对应 `review_*.md`。
+参考 `call_agents/scripts` 的实现，引入 `antigravity`（CLI 为 `agy`）作为新的测试框架（harness）。支持通过 `-p` 传入 200K 评测切片与任务文本，解析 `--output-format stream-json` 输出，采集 TTFT、生成时间窗、输入输出 token，并纳入矩阵调度与 `results.jsonl` 记录。
 
-## 实施笔记
+## 契约区
 
-执行期记录关键步骤、决策、验证、阻塞和用户批准的新轮次上限。
+### 范围
 
-创建期不预测实施步骤。只记有追溯价值的内容；无事项时写“无”。
+- 新增 `src/agent_rank/harness/antigravity.py`：实现 `AntigravityHarness`，调用 `agy -p <prompt> --model <model> --effort <effort> --output-format stream-json`。
+- 在 `src/agent_rank/harness/__init__.py` 注册 `antigravity` 与 `agy`。
+- 在 `src/agent_rank/metrics.py` 新增 `parse_antigravity_metrics(lines)`：
+    - TTFT：首个 `step_update.step_type == "agent_response"` 且含 `text_delta` 的到达时刻；
+    - 生成窗口：最后一个 `text_delta` 到达时刻减去 TTFT；
+    - 来源：`antigravity:last_delta_minus_ttft`；
+    - token counts：`usage.input_tokens` 与 `usage.output_tokens`。
+- 在 `src/agent_rank/matrix.py` 增加 antigravity 模型条目（source 为 `google`，harness 为 `antigravity`）。
+- 编写单测 `tests/test_antigravity_harness.py`。
+- 完成真实冒烟验证。
 
-- 参考 `call_agents/scripts` 的参数传递规范，实现 `src/agent_rank/harness/antigravity.py`，支持调用 `agy` 传入 `-p <prompt>`、`--model`、`--effort` 与 `--output-format stream-json`。
-- 在 `src/agent_rank/metrics.py` 新增 `parse_antigravity_metrics`，提取首个 `text_delta` 到达时刻为 TTFT，最后一个 `text_delta` 减 TTFT 作为解码窗口，从 `usage` 提取 input/output tokens。
-- 在 `src/agent_rank/harness/__init__.py` 注册 `antigravity` 与 `agy` 别名。
-- 在 `src/agent_rank/matrix.py` 补充 `gemini-3.8-flash-high` 和 `gemini-3.8-flash-low` 的 `google:antigravity` 评测格子。
-- 落地单元测试 `tests/test_antigravity_harness.py`（4 passed），并完成真实 200K 冒烟调用（写入 `results.jsonl`，指标字段解析完整非空）。
+### 非范围
 
-## Review 处置
+- 不修改现有 opencode / grok / codex / kimi 的适配逻辑。
+- 不引入外部未安装的额外二进制。
 
-每个结构化 finding 一行。`已修` 表示本 task 已修复；`遗留` 必须指向 `pNNN` 或 follow-up tid；`撤回` 必须写清理由。critical/important 未解决时不得 PASS。
+### 验收标准
 
-### Round 1 (2026-09-22 17:40 UTC+8)
+<!-- 规范（门禁必留，不得删除） -->
 
-Round 1 零 finding。
+只写可观察、可独立验证的行为；每条使用稳定且不复用的 `AC-NNN`。需真实部署或人工环境验证时在编号前加 `[deploy]`。创建时均为未勾选（`- [ ]`）；实施验证通过后由实施 Agent 就地打勾（`- [x]`）；由 Review Agent 独立复核打勾真实性。技术选型不作为行为 AC。review 判 FAIL 且需修改交付内容时，实施 Agent 撤回全部打勾，修复并重验后重新打勾；reviewer 用 `TICK-VALID` / `TICK-VOID` 逐条判定。
 
-## 收尾报告
+<!-- /规范 -->
 
-### 验收与验证
+- [ ] AC-001：`AntigravityHarness` 成功组装并执行 `agy` 命令，通过 `-p` 传入任务文本与切片，指定 `--model`、`--effort` 与 `--output-format stream-json`。
+- [ ] AC-002：`parse_antigravity_metrics` 准确解析 `stream-json` 事件流：TTFT 提取首个可见 token（含 thinking 或 text_delta）到达时刻，生成窗口提取末尾 `text_delta` 减 TTFT，账单输入与输出 token 准确从 `usage` 提取。
+- [ ] AC-003：`get_harness("antigravity")` 与 `get_harness("agy")` 均正确返回 `AntigravityHarness` 实例。
+- [ ] AC-004：`BENCH_MATRIX_200K` 包含 antigravity 评测格子，队列键为 `google:antigravity`。
+- [ ] AC-005：真实 200K 冒烟：`agy` 成功完成一次真实调用并写入 `results.jsonl`，指标字段解析非空。
 
-- spec：[`spec.md`](spec.md)
-- 结果：全部满足
-- 测试：pytest .repo_template/tests -q -m contract (132 passed)；pytest tests -v (20 passed)
-- 黑盒：未定义（blueprint/testing.md 中 blackbox_verify 声明为“无”）
-- review：Round 1 PASS（review_level=single, general_verdict=PASS, review_scope=ok）
-- AC 证据：见 `handoff.json`
+### 可测试性声明
 
-### 结果摘要
+<!-- 规范（门禁必留，不得删除） -->
 
-- 新增 `antigravity` (agy) 评测框架适配器与 stream-json 指标解析。
-- 注册 `antigravity` / `agy` 并纳入 200K 矩阵与调度队列（`google:antigravity`）。
-- 成功完成真实 200K 切片调用冒烟与单测验证。
+逐条说明不可自动测试的 AC 及替代验证；全部可测则写“全部 AC 可自动测试”。
+
+<!-- /规范 -->
+
+- AC-001 ~ AC-004：全部可自动测试（fake process、样本解析、注册校验）。
+- AC-005：需真实 API 调用（依赖本地 `agy` 认证），由冒烟运行验证并断言 `results.jsonl` 实际行。
+
+## 上下文区
+
+- 来源：用户显式指定参考 `call_agents/scripts` 接入 antigravity 支持（2026-09-22）。
+
+### 有意不测
+
+- agy 交互式 session / resume：评测仅测非交互 print 模式。
+
+### 测试策略
+
+- pytest：事件流解析单元测试、harness 命令组装测试、registry 映射测试。
+- 冒烟运行：真实跑一次 `agy` 200K 并断言数据写入。
+
+### 未知契约清单
+
+<!-- 规范（门禁必留，不得删除） -->
+
+未核实的外部契约标为 `UNVERIFIED-BLOCKING` 或 `UNVERIFIED-SPIKE`；核实后改写为结论和验证方式。无则写“无”。
+
+<!-- /规范 -->
+
+- agy 接收 ~973KB argv 的能力：已核实。实测 971,555 字节经 `-p` 传参调用成功（exit code 0，返回 1706 tokens）。
+
+### 风险与回退
+
+- 风险：agy 未登录或认证过期。
+- 回退：未登录时报错拦截，提示用户执行 `agy` 进行交互认证。
+
+### 依赖与约束
+
+- 依赖本地 `/opt/homebrew/bin/agy`。
+
+### Finalization 时更新的 blueprint
+
+- `docs/blueprint/architecture.md`：harness 列表增加 antigravity。
+- `docs/blueprint/domain.md`：harness 术语补充。
